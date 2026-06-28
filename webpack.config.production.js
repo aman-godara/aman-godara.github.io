@@ -11,6 +11,7 @@ export default {
     index: ["./src/index.js"],
     "wip/index": ["./src/wip/index.js"],
     "dev-journal/index": ["./src/dev-journal/index.js"],
+    "privacy/index": ["./src/privacy/index.js"],
     "partials/navbar": ["./src/partials/navbar/navbar.js"],
   },
   output: {
@@ -53,12 +54,17 @@ export default {
       filename: "dev-journal/index.html",
       chunks: ["partials/navbar", "dev-journal/index"],
     }),
+    new HtmlWebpackPlugin({
+      template: "./src/privacy/index.html",
+      filename: "privacy/index.html",
+      chunks: ["partials/navbar", "privacy/index"],
+    }),
     new HtmlWebpackPartialsPlugin([
       {
         path: path.join(__dirname, './src/partials/navbar/navbar.html'),
         location: 'body',
         priority: 'high',
-        template_filename: ['index.html', 'wip/index.html', 'dev-journal/index.html']
+        template_filename: ['index.html', 'wip/index.html', 'dev-journal/index.html', 'privacy/index.html']
       }
     ]),
     new CopyWebpackPlugin({

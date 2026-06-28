@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Privacy policy for aman-godara.github.io" />
+  <meta name="author" content="Aman Godara" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <link rel="preload" href="/public/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/public/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/public/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+
+  <title>Privacy Policy - Aman Godara</title>
+  <link rel="canonical" href="https://aman-godara.github.io/privacy/" />
+
+  <link rel="icon" type="image/vnd.microsoft.icon" href="/public/images/watch-dogs.ico" />
+  <link rel="icon" type="image/svg+xml" href="/public/images/watch-dogs.svg" />
+</head>
+
+<body>
+  <div class="layout">
+    <main class="page-container">
+      <h1 class="page-title">Privacy Policy</h1>
+      <p class="updated">Last updated: June 28, 2026</p>
+
+      <div class="content">
+        <p>
+          This policy applies to <a href="https://aman-godara.github.io">aman-godara.github.io</a>, a personal
+          website operated by Aman Godara.
+        </p>
+
+        <h2>Heart rate on the About Me page</h2>
+        <p>
+          The About Me page displays my own live heart rate, synced from my Fitbit device through the
+          <a href="https://developers.google.com/health" target="_blank" rel="noopener noreferrer">Google Health
+            API</a>.
+          Only I authorize access to my health data. Visitors see the heart rate reading I choose to publish;
+          no visitor health data is collected.
+        </p>
+        <p>
+          Heart rate data is used solely to show beats per minute (BPM) and an optional heartbeat sound on
+          the About Me page. It is not used for advertising, profiling, or sold to third parties.
+        </p>
+
+        <h2>How data is handled</h2>
+        <ul>
+          <li>My heart rate is fetched periodically from Google Health using OAuth credentials stored as
+            encrypted GitHub Actions secrets.</li>
+          <li>The latest reading is stored in a private GitHub Gist so the static site can display it.</li>
+          <li>The website polls that gist to update the displayed BPM.</li>
+        </ul>
+
+        <h2>Revoking access</h2>
+        <p>
+          I can revoke this app’s access to my Google Health data at any time from
+          <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account
+            permissions</a>.
+        </p>
+
+        <h2>Other pages on this site</h2>
+        <p>
+          Other pages on this site are static and do not collect personal information from visitors beyond
+          standard web server or analytics logs that GitHub Pages may keep.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Questions about this policy:
+          <a href="https://www.linkedin.com/in/aman-godara" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+        </p>
+      </div>
+    </main>
+  </div>
+</body>
+
+</html>

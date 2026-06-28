@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="Work in progress - Coming soon" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="About Aman Godara — software engineer, IIT Delhi alumnus, Art of Living volunteer" />
   <meta name="author" content="Aman Godara" />
   <meta name="theme-color" content="#ffffff" />
 
@@ -14,7 +14,7 @@
   <link rel="preload" href="/public/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/public/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 
-  <title>Work in Progress - Aman Godara</title>
+  <title>About me - Aman Godara</title>
   <link rel="canonical" href="https://aman-godara.github.io/wip/" />
 
   <!-- Favicon in multiple formats for better browser/search engine compatibility -->
@@ -25,7 +25,24 @@
 <body>
   <div class="layout">
     <main class="page-container">
-      <div class="wip-message">Work in Progress</div>
+      <h1 class="page-title">About me</h1>
+
+      <section class="heartbeat" aria-label="Live heartbeat from Fitbit">
+        <h2 class="heartbeat-title">My live heartbeat</h2>
+        <p class="heartbeat-lead">Pulled from my Fitbit via Google Health — tap listen to hear what I hear.</p>
+
+        <div class="heartbeat-display">
+          <div class="heartbeat-icon" aria-hidden="true">♥</div>
+          <div class="heartbeat-bpm" aria-live="polite">--</div>
+          <div class="heartbeat-unit">BPM</div>
+        </div>
+
+        <p class="heartbeat-status">Connecting…</p>
+
+        <button type="button" class="heartbeat-listen" aria-pressed="false">
+          Listen
+        </button>
+      </section>
     </main>
   </div>
 </body>
