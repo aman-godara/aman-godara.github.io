@@ -33,176 +33,45 @@
 }
 
 body {
-  min-height: 100vh;
-  background: #f5f5f5;
+    min-height: 100vh;
+    background: #f5f5f5;
 }
 
 .layout {
-  margin: 0 auto 15px auto;
-  width: 100%;
-  max-width: 1000px;
-  padding: 0 15px;
+    margin: 0 auto 15px auto;
+    width: 100%;
+    max-width: 1000px;
+    padding: 0 15px;
 }
 
 .page-container {
-  margin-top: 100px;
-  margin-bottom: 40px;
-  max-width: 650px;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: center;
+    margin-top: 50px;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
 }
 
-.page-title {
-  font-size: 32px;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 48px;
-}
-
-.heartbeat {
-  padding: 40px 32px;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-}
-
-.heartbeat-title {
-  font-size: 22px;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 8px;
-}
-
-.heartbeat-lead {
-  font-size: 16px;
-  color: #666;
-  margin-bottom: 32px;
-  line-height: 1.6;
-}
-
-.heartbeat-display {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.heartbeat-icon {
-  --heartbeat-duration: 0.833s;
-  font-size: 28px;
-  color: #e4405f;
-  line-height: 1;
-  animation: heartbeat-pulse var(--heartbeat-duration) ease-in-out infinite;
-}
-
-@keyframes heartbeat-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-
-  14% {
-    transform: scale(1.25);
-  }
-
-  28% {
-    transform: scale(1);
-  }
-
-  42% {
-    transform: scale(1.15);
-  }
-
-  56% {
-    transform: scale(1);
-  }
-}
-
-.heartbeat-bpm {
-  font-size: 56px;
-  font-weight: 600;
-  color: #333;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.heartbeat-unit {
-  font-size: 18px;
-  color: #888;
-  font-weight: 400;
-}
-
-.heartbeat-status {
-  font-size: 14px;
-  color: #888;
-  margin-bottom: 24px;
-}
-
-.heartbeat-listen {
-  appearance: none;
-  border: none;
-  cursor: pointer;
-  background: #e4405f;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 600;
-  padding: 12px 28px;
-  border-radius: 6px;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.heartbeat-listen:hover {
-  background: #c73652;
-  transform: translateY(-1px);
-}
-
-.heartbeat-listen:active {
-  transform: translateY(0);
-}
-
-.heartbeat-listen[aria-pressed="true"] {
-  background: #555;
-}
-
-.heartbeat-listen[aria-pressed="true"]:hover {
-  background: #444;
+.wip-message {
+    font-size: 48px;
+    font-weight: 400;
+    color: #555;
+    text-align: center;
+    padding: 60px 40px;
 }
 
 @media (max-width: 768px) {
-  .page-container {
-    margin-top: 70px;
-  }
-
-  .page-title {
-    font-size: 28px;
-    margin-bottom: 36px;
-  }
-
-  .heartbeat {
-    padding: 32px 24px;
-  }
-
-  .heartbeat-bpm {
-    font-size: 48px;
-  }
+    .wip-message {
+        font-size: 36px;
+        padding: 40px 25px;
+    }
 }
 
 @media (max-width: 480px) {
-  .page-container {
-    margin-top: 50px;
-  }
-
-  .page-title {
-    font-size: 24px;
-  }
-
-  .heartbeat-bpm {
-    font-size: 40px;
-  }
-
-  .heartbeat-listen {
-    width: 100%;
-  }
+    .wip-message {
+        font-size: 28px;
+        padding: 30px 20px;
+    }
 }
