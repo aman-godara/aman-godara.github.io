@@ -66,6 +66,19 @@
   transform: translateX(-50%) scaleX(1);
 }
 
+/* The current page's underline grows from the centre when the page opens. An animation
+   (unlike a transition) runs even when the class is added before the first paint, so it
+   is smooth on every load instead of sometimes just appearing. */
+.page-header a.active::after {
+  animation: nav-underline-in 0.4s ease-out;
+}
+
+@keyframes nav-underline-in {
+  from {
+    transform: translateX(-50%) scaleX(0);
+  }
+}
+
 .page-header a:hover,
 .page-header a:active,
 .page-header a:focus,
