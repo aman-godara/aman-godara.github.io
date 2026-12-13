@@ -33,18 +33,26 @@
 <body>
     <div class="layout">
         <main class="page-container">
-            <figure class="quote-card" aria-live="polite" aria-busy="true">
-                <blockquote class="quote-text">Loading a quote…</blockquote>
-                <figcaption class="quote-source" hidden>
-                    <a class="quote-link" target="_blank" rel="noopener noreferrer">View on Telegram</a>
-                </figcaption>
-            </figure>
+            <div class="quote-layout" aria-busy="true">
+                <figure class="quote-card" aria-live="polite">
+                    <blockquote class="quote-text">Loading a quote…</blockquote>
+                </figure>
 
-            <button type="button" class="another-button" disabled>Show another</button>
+                <!-- Icons in a centred row below the quote -->
+                <aside class="quote-actions">
+                    <a class="quote-action quote-link" href="https://t.me/s/gurudevsrisriquotes" target="_blank"
+                        rel="noopener noreferrer" title="View this quote on Telegram" aria-label="View this quote on Telegram">
+                        <img src="/public/fontawesome/arrow-up-right-from-square.svg" class="quote-action-icon" alt="" />
+                    </a>
+                    <button type="button" class="quote-action another-button" disabled
+                        title="Show another quote" aria-label="Show another quote">
+                        <img src="/public/fontawesome/rotate-right.svg" class="quote-action-icon" alt="" />
+                    </button>
+                </aside>
+            </div>
 
             <p class="quote-credit">
-                Quotes by
-                <a href="https://gurudev.artofliving.org/" target="_blank" rel="noopener noreferrer">Gurudev Sri Sri Ravi Shankar</a>
+                <a href="https://www.artofliving.org/" target="_blank" rel="noopener noreferrer">Art of Living</a>
             </p>
         </main>
     </div>

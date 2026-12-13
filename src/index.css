@@ -200,32 +200,36 @@ body {
   transition-property: filter, padding, width;
 }
 
-.social-media-icon:hover {
-  padding: 0;
-}
+/* Icon hover only for a real mouse or trackpad: on phones and tablets a tap triggers
+   :hover and it sticks, leaving the icon enlarged and glowing. */
+@media (hover: hover) {
+  .social-media-icon:hover {
+    padding: 0;
+  }
 
-.linkedin:hover {
-  filter: drop-shadow(0 0 0.2em#0077b5);
-}
+  .linkedin:hover {
+    filter: drop-shadow(0 0 0.2em #0077b5);
+  }
 
-.x-twitter:hover {
-  filter: drop-shadow(0 0 0.2em#000);
-}
+  .x-twitter:hover {
+    filter: drop-shadow(0 0 0.2em #000);
+  }
 
-.instagram:hover {
-  filter: drop-shadow(0 0 0.2em#e4405f);
-}
+  .instagram:hover {
+    filter: drop-shadow(0 0 0.2em #e4405f);
+  }
 
-.medium:hover {
-  filter: drop-shadow(0 0 0.2em#000);
-}
+  .medium:hover {
+    filter: drop-shadow(0 0 0.2em #000);
+  }
 
-.stack-overflow:hover {
-  filter: drop-shadow(0 0 0.2em#e7700d);
-}
+  .stack-overflow:hover {
+    filter: drop-shadow(0 0 0.2em #e7700d);
+  }
 
-.github:hover {
-  filter: drop-shadow(0 0 0.2em#000);
+  .github:hover {
+    filter: drop-shadow(0 0 0.2em #000);
+  }
 }
 
 /* Tablet and smaller (max-width: 768px) */

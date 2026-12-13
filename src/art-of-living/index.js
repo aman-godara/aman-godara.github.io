@@ -5,12 +5,11 @@ import './index.css';
 const DATA_URL = 'https://raw.githubusercontent.com/aman-godara/aman-godara.github.io/quotes';
 // t.me/s/<channel>/<post> is Telegram's "Context" view: the post among its neighbours, in the browser.
 const CONTEXT_URL = 'https://t.me/s/gurudevsrisriquotes';
-const LONG_TEXT = 400; // characters; longer posts (mostly Q&A) get a smaller, left-aligned style
+const LONG_TEXT = 400; // characters; longer posts (mostly Q&A) get a slightly smaller font
 
-const card = document.querySelector('.quote-card');
+const layout = document.querySelector('.quote-layout');
 const textEl = document.querySelector('.quote-text');
-const sourceEl = document.querySelector('.quote-source');
-const linkEl = document.querySelector('.quote-link');
+const linkEl = document.querySelector('.quote-link'); // starts as the channel link, then the shown post
 const button = document.querySelector('.another-button');
 
 let count = 0;
@@ -51,7 +50,7 @@ function randomIndex() {
 
 async function showRandomQuote() {
   button.disabled = true;
-  card.setAttribute('aria-busy', 'true');
+  layout.setAttribute('aria-busy', 'true');
   try {
     if (!count) count = (await getJson('meta.json')).count;
     const index = randomIndex();
@@ -60,13 +59,12 @@ async function showRandomQuote() {
     renderText(textEl, quote.text);
     textEl.classList.toggle('long', quote.text.length > LONG_TEXT);
     linkEl.href = `${CONTEXT_URL}/${quote.post}`;
-    sourceEl.hidden = false;
   } catch (err) {
     console.error('Could not load quote', err);
     textEl.textContent = 'Could not load a quote right now. Please try again in a moment.';
-    sourceEl.hidden = true;
+    linkEl.href = CONTEXT_URL;
   } finally {
-    card.setAttribute('aria-busy', 'false');
+    layout.setAttribute('aria-busy', 'false');
     button.disabled = false;
   }
 }

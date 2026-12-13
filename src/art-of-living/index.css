@@ -45,110 +45,183 @@ body {
 }
 
 .page-container {
-    margin-top: 100px;
-    margin-bottom: 40px;
-    max-width: 650px;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
+    margin: 50px auto 40px auto;
+    max-width: 700px;
+}
+
+/* The quote, with a centred row of icons below it */
+.quote-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
 }
 
 .quote-card {
-    background: #fff;
-    border-radius: 10px;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-    padding: 40px 36px 28px;
-    margin-bottom: 28px;
-    min-height: 180px;
+    width: 100%;
+    min-height: 200px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    transition: opacity 0.2s ease;
+    text-align: center;
+    transition: opacity 0.3s ease;
 }
 
-.quote-card[aria-busy="true"] {
-    opacity: 0.6;
+.quote-layout[aria-busy="true"] .quote-card {
+    opacity: 0.5;
 }
 
 .quote-text {
-    font-size: 20px;
+    font-size: 22px;
+    font-weight: 400;
     color: #333;
     line-height: 1.7;
     white-space: pre-line;
-    overflow-wrap: anywhere; /* long URLs wrap instead of stretching the card */
-}
-
-.quote-text a {
-    color: #0077b5;
+    overflow-wrap: anywhere; /* long URLs wrap instead of stretching the page */
 }
 
 .quote-text.long {
     font-size: 17px;
-    line-height: 1.65;
-    text-align: left;
 }
 
-.quote-source {
-    margin-top: 20px;
-    font-size: 14px;
+/* Links inside a quote: ordinary underline in the text colour */
+.quote-text a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
 }
 
-.quote-link,
-.quote-credit a {
-    color: #0077b5;
-    text-decoration: none;
+.quote-text a:focus-visible {
+    color: #09d0ef;
 }
 
-.quote-link:hover,
-.quote-credit a:hover {
-    text-decoration: underline;
+/* Icon buttons: same hover as the social icons on the home page, a size smaller. The icons are the
+   site's cyan (#09d0ef, set in the SVGs) and, like the social icons, glow in their own colour. */
+.quote-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
 }
 
-.another-button {
-    background: #0077b5;
-    color: #fff;
+.quote-action {
+    display: block;
+    height: 32px;
+    background: none;
     border: none;
-    padding: 12px 28px;
-    border-radius: 6px;
-    font-weight: 600;
-    font-size: 16px;
     cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.another-button:hover:not(:disabled) {
-    background: #006097;
-    transform: translateY(-1px);
+.quote-action-icon {
+    display: block;
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    transition-duration: 0.3s;
+    transition-property: filter, padding;
+}
+
+.quote-action:focus-visible .quote-action-icon {
+    padding: 0;
+    filter: drop-shadow(0 0 0.2em #09d0ef);
 }
 
 .another-button:disabled {
-    opacity: 0.6;
     cursor: default;
 }
 
-.quote-credit {
-    margin-top: 32px;
-    font-size: 14px;
-    color: #777;
+/* The refresh icon spins while a quote loads */
+.quote-layout[aria-busy="true"] .another-button .quote-action-icon {
+    animation: spin 0.8s linear infinite;
 }
 
-@media (max-width: 768px) {
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.quote-credit {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05); /* same divider as the navbar */
+    text-align: center;
+    font-size: 15px;
+    color: #555;
+}
+
+.quote-credit a {
+    color: #2c3e50;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.quote-credit a:focus-visible {
+    color: #09d0ef;
+}
+
+/* Hover effects only for a real mouse or trackpad: on phones and tablets a tap triggers
+   :hover and it sticks until you tap elsewhere, leaving the icon enlarged and glowing. */
+@media (hover: hover) {
+    .quote-text a:hover,
+    .quote-credit a:hover {
+        color: #09d0ef;
+    }
+
+    .quote-action:hover .quote-action-icon {
+        padding: 0;
+        filter: drop-shadow(0 0 0.2em #09d0ef);
+    }
+}
+
+@media (max-width: 800px) {
+    .quote-actions {
+        gap: 22px;
+    }
+
+    .quote-text {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .layout {
+        padding: 0 10px;
+    }
+
     .page-container {
-        margin-top: 70px;
+        margin-top: 30px;
+    }
+
+    .quote-layout {
+        gap: 24px;
     }
 
     .quote-text {
         font-size: 18px;
     }
-}
 
-@media (max-width: 480px) {
-    .page-container {
-        margin-top: 50px;
+    .quote-text.long {
+        font-size: 16px;
     }
 
-    .quote-card {
-        padding: 28px 20px 20px;
+    .quote-actions {
+        gap: 20px;
+    }
+
+    .quote-action {
+        height: 28px;
+    }
+
+    .quote-action-icon {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+@media (max-width: 400px) {
+    .quote-actions {
+        gap: 18px;
     }
 
     .quote-text {
@@ -159,7 +232,12 @@ body {
         font-size: 15px;
     }
 
-    .another-button {
-        width: 100%;
+    .quote-action {
+        height: 26px;
+    }
+
+    .quote-action-icon {
+        width: 26px;
+        height: 26px;
     }
 }
