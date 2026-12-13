@@ -94,13 +94,13 @@ body {
 }
 
 .quote-link,
-.channel-credit a {
+.quote-credit a {
     color: #0077b5;
     text-decoration: none;
 }
 
 .quote-link:hover,
-.channel-credit a:hover {
+.quote-credit a:hover {
     text-decoration: underline;
 }
 
@@ -126,7 +126,7 @@ body {
     cursor: default;
 }
 
-.channel-credit {
+.quote-credit {
     margin-top: 32px;
     font-size: 14px;
     color: #777;

@@ -3,7 +3,8 @@ import './index.css';
 // Quotes live on the `quotes` branch, refreshed weekly by .github/workflows/quotes.yml.
 // Layout: meta.json -> { count, lastPostId }, quotes/<0..count-1>.json -> { text, post }.
 const DATA_URL = 'https://raw.githubusercontent.com/aman-godara/aman-godara.github.io/quotes';
-const CHANNEL_URL = 'https://t.me/gurudevsrisriquotes';
+// t.me/s/<channel>/<post> is Telegram's "Context" view: the post among its neighbours, in the browser.
+const CONTEXT_URL = 'https://t.me/s/gurudevsrisriquotes';
 const LONG_TEXT = 400; // characters; longer posts (mostly Q&A) get a smaller, left-aligned style
 
 const card = document.querySelector('.quote-card');
@@ -58,7 +59,7 @@ async function showRandomQuote() {
     lastIndex = index;
     renderText(textEl, quote.text);
     textEl.classList.toggle('long', quote.text.length > LONG_TEXT);
-    linkEl.href = `${CHANNEL_URL}/${quote.post}`;
+    linkEl.href = `${CONTEXT_URL}/${quote.post}`;
     sourceEl.hidden = false;
   } catch (err) {
     console.error('Could not load quote', err);
