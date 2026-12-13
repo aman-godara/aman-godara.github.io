@@ -23,6 +23,7 @@ export function initNavbar() {
       // Match only exact paths
       if (normalizedCurrent === normalizedLink) {
         link.classList.add('active');
+        link.setAttribute('aria-current', 'page'); // tells screen readers which page this is
       }
     });
   }
@@ -42,6 +43,15 @@ export function initNavbar() {
         menuToggle.setAttribute('aria-expanded', 'false');
         navMenu.classList.remove('active');
       });
+    });
+
+    // Close menu with the Escape key and return focus to the button
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        navMenu.classList.remove('active');
+        menuToggle.focus();
+      }
     });
 
     // Close menu when clicking outside
