@@ -2,7 +2,8 @@ name: Refresh Art of Living quotes
 
 # Fetches new posts from t.me/s/gurudevsrisriquotes and commits them to the `quotes` branch,
 # which the Art of Living page reads directly. The site itself is not rebuilt.
-# The first run (no `quotes` branch yet) backfills the whole channel.
+# The `quotes` branch must exist (created once by hand, empty). The first run, finding no
+# meta.json there, backfills the whole channel.
 
 on:
   schedule:
@@ -29,14 +30,10 @@ jobs:
           node-version: 20
 
       - name: Check out the quotes branch into ./data
-        run: |
-          if git ls-remote --exit-code --heads origin quotes > /dev/null; then
-            git fetch --depth=1 origin quotes
-            git worktree add --detach data FETCH_HEAD
-          else
-            git worktree add --detach data
-            git -C data switch --orphan quotes
-          fi
+        uses: actions/checkout@v4
+        with:
+          ref: quotes
+          path: data
 
       - name: Fetch new quotes
         run: node scripts/fetch-quotes.js data
