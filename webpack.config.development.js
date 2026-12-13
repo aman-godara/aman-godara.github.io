@@ -10,6 +10,7 @@ export default {
     index: ["./src/index.js"],
     "wip/index": ["./src/wip/index.js"],
     "dev-journal/index": ["./src/dev-journal/index.js"],
+    "art-of-living/index": ["./src/art-of-living/index.js"],
     "partials/navbar": ["./src/partials/navbar/navbar.js"],
   },
   output: {
@@ -50,12 +51,17 @@ export default {
       filename: "dev-journal/index.html",
       chunks: ["partials/navbar", "dev-journal/index"],
     }),
+    new HtmlWebpackPlugin({
+      template: "./src/art-of-living/index.html",
+      filename: "art-of-living/index.html",
+      chunks: ["partials/navbar", "art-of-living/index"],
+    }),
     new HtmlWebpackPartialsPlugin([
       {
         path: path.join(__dirname, './src/partials/navbar/navbar.html'),
         location: 'body',
         priority: 'high',
-        template_filename: ['index.html', 'wip/index.html', 'dev-journal/index.html']
+        template_filename: ['index.html', 'wip/index.html', 'dev-journal/index.html', 'art-of-living/index.html']
       }
     ]),
     new CopyWebpackPlugin({

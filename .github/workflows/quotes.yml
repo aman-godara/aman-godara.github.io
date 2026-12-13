@@ -1,0 +1,55 @@
+name: Refresh Art of Living quotes
+
+# Fetches new posts from t.me/s/gurudevsrisriquotes and commits them to the `quotes` branch,
+# which the Art of Living page reads directly. The site itself is not rebuilt.
+# The first run (no `quotes` branch yet) backfills the whole channel.
+
+on:
+  schedule:
+    - cron: "30 2 * * 1" # every Monday, 02:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quotes
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check out the quotes branch into ./data
+        run: |
+          if git ls-remote --exit-code --heads origin quotes > /dev/null; then
+            git fetch --depth=1 origin quotes
+            git worktree add --detach data FETCH_HEAD
+          else
+            git worktree add --detach data
+            git -C data switch --orphan quotes
+          fi
+
+      - name: Fetch new quotes
+        run: node scripts/fetch-quotes.js data
+
+      - name: Commit and push
+        working-directory: data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No new quotes."
+            exit 0
+          fi
+          git commit -q -m "Update quotes: $(jq -r .count meta.json) total, up to post $(jq -r .lastPostId meta.json)"
+          git push origin HEAD:refs/heads/quotes
