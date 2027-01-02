@@ -16,7 +16,8 @@ export default {
   },
   output: {
     path: path.join(__dirname, "dist"),
-    filename: "js/[name].js",
+    // the hash changes with a file's contents, so browsers never reuse an outdated script or style
+    filename: "js/[name].[contenthash:8].js",
     clean: true,
   },
   module: {
@@ -37,7 +38,7 @@ export default {
   },
   plugins: [
     new MiniCssExtractPlugin({
-      filename: "css/[name].css",
+      filename: "css/[name].[contenthash:8].css",
     }),
     new HtmlWebpackPlugin({
       template: "./src/index.html",

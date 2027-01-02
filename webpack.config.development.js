@@ -23,7 +23,6 @@ export default {
       {
         test: /\.css$/,
         use: ["style-loader", "css-loader"],
-        include: path.resolve(__dirname, "src"),
       },
       // don't hash the fonts
       {
